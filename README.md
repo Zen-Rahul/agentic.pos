@@ -99,6 +99,18 @@ Current tools (`Agentic.POS.MCP/Tools/PosTools.cs`):
 - `get_addresses_by_user_id`
 - `create_order`
 
+## AI / Agentic Skills
+
+This project showcases practical AI engineering skills:
+
+- **MCP (Model Context Protocol) server design** — built a custom .NET MCP server exposing domain tools (`get_menu`, `get_orders_by_user_id`, `create_order`, etc.) over HTTP.
+- **Tool-using AI agent integration** — connected an OpenCode agent (`pos-assistant`) to MCP tools for real POS data lookup and order creation.
+- **Agent configuration & prompt design** — structured `.opencode` agent/skills for domain workflows (menu lookup, order status, guided order placement).
+- **Secure agent/API design (ZTA-minded)** — API key auth, no secret leakage, confirmation before write actions, and prompt-injection guardrails (input filtering + agent rules).
+- **LLM app backend integration** — ASP.NET Core service layer that manages OpenCode sessions, prompt submission, wait/poll, and response extraction.
+- **Streaming & chat UX** — JSON chat API plus SSE endpoint and a lightweight Bootstrap chat UI for order workflows.
+- **Debugging agent systems** — session/message inspection via OpenCode API to diagnose tool usage, stale replies, and no-text model turns.
+
 ## Notes
 
 - Restart the running MCP/API processes after code/config changes (locked `exe` can prevent output copy during build).
