@@ -1,5 +1,16 @@
 # Agentic.POS.API
 
+<p>
+  <img alt=".NET" src="https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" />
+  <img alt="C#" src="https://img.shields.io/badge/C%23-ASP.NET_Core-239120?style=for-the-badge&logo=csharp&logoColor=white" />
+  <img alt="OpenCode" src="https://img.shields.io/badge/OpenCode-Agent_Runtime-111827?style=for-the-badge&logo=github&logoColor=white" />
+  <img alt="MCP" src="https://img.shields.io/badge/MCP-Client_Config-0F766E?style=for-the-badge&logo=protocolsdotio&logoColor=white" />
+  <img alt="Swagger" src="https://img.shields.io/badge/Swagger-OpenAPI-85EA2D?style=for-the-badge&logo=swagger&logoColor=black" />
+  <img alt="SSE" src="https://img.shields.io/badge/SSE-Streaming-2563EB?style=for-the-badge&logo=icloud&logoColor=white" />
+  <img alt="Bootstrap" src="https://img.shields.io/badge/Bootstrap-UI-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" />
+  <img alt="API Key" src="https://img.shields.io/badge/API_Key-Auth-2563EB?style=for-the-badge&logo=keycdn&logoColor=white" />
+</p>
+
 ASP.NET Core API that provides a chat endpoint for the POS assistant. It forwards user messages to an OpenCode server session and returns the assistant reply. OpenCode (configured in this project) can use the POS MCP server to answer data questions.
 
 ## Endpoints

@@ -1,5 +1,14 @@
 # Agentic.POS.MCP
 
+<p>
+  <img alt=".NET" src="https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" />
+  <img alt="C#" src="https://img.shields.io/badge/C%23-ASP.NET_Core-239120?style=for-the-badge&logo=csharp&logoColor=white" />
+  <img alt="MCP" src="https://img.shields.io/badge/MCP-Server-0F766E?style=for-the-badge&logo=protocolsdotio&logoColor=white" />
+  <img alt="SQL Server" src="https://img.shields.io/badge/SQL_Server-POSDbV2-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" />
+  <img alt="EF Core" src="https://img.shields.io/badge/EF_Core-ORM-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" />
+  <img alt="API Key" src="https://img.shields.io/badge/API_Key-Auth-2563EB?style=for-the-badge&logo=keycdn&logoColor=white" />
+</p>
+
 MCP (Model Context Protocol) server for the Agentic POS system. Exposes POS data as MCP tools over HTTP for use by OpenCode/agents.
 
 ## What it provides
