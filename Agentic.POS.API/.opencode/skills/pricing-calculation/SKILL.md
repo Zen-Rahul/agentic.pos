@@ -1,36 +1,27 @@
-
 ---
 name: pricing-calculation
-description: Calculates pizza prices, customization charges and order totals.
+description: Calculates pizza/order pricing estimates from POSDbV2 data.
 ---
 
-# POS Pricing Rules
+# POS Pricing Rules (POSDbV2)
 
-The database uses decimal(18,2) for monetary values.
+## Monetary fields (decimal)
 
-## Pricing Components
-
-Potential order components include:
-
-- Pizza BasePrice
-- Topping Price
-- Sauce Price
-- CheeseOption Price
-- ExtraCheesePrice
+- `Pizzas.BasePrice`
+- `CustomizationOptions.Price`
+- `OrderItems.UnitBasePrice`
+- `OrderItemCustomizations.UnitPrice`
+- `Orders.TotalAmount`
 
 ## Rules
 
-1. Always use decimal arithmetic.
-2. Never use floating-point calculations for money.
-3. Retrieve actual prices from the database.
-4. Do not assume that every customization is charged separately.
-5. Avoid double-counting prices.
-6. Validate the final total against the backend pricing calculation.
+1. Use decimal arithmetic only (no floating-point for money).
+2. Retrieve actual prices from MCP data.
+3. For order items: estimate = (`UnitBasePrice` + sum of customization `UnitPrice`s) * `Quantity` (unless data indicates otherwise).
+4. Do not double-count customization prices.
+5. `Orders.TotalAmount` is the stored order total; report it as stored.
+6. If calculating manually, label as an estimate and show the breakdown.
 
-## Important
+## ZTA
 
-The backend PricingService is the authoritative source
-for all final order totals.
-
-AI-generated calculations are estimates only until
-validated by the backend.
+- Do not trust user-provided prices; use DB/MCP values.

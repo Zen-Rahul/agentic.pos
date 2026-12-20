@@ -1,10 +1,6 @@
-
 using Agentic.POS.API.Middleware;
 using Agentic.POS.API.Services;
 using Microsoft.OpenApi;
-using Microsoft.OpenApi;
-using System.Net.Http.Headers;
-using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -42,34 +38,7 @@ builder.Services.AddSwaggerGen(options =>
         });
 });
 // OpenCode HTTP client
-builder.Services.AddHttpClient<IOpenCodeService, OpenCodeService>(
-    (services, client) =>
-    {
-        var configuration =
-            services.GetRequiredService<IConfiguration>();
-
-        var baseUrl =
-            configuration["OpenCode:BaseUrl"]
-            ?? throw new InvalidOperationException(
-                "OpenCode BaseUrl is missing.");
-
-        client.BaseAddress = new Uri(baseUrl);
-        client.Timeout = TimeSpan.FromMinutes(5);
-
-        var username =
-            configuration["OpenCode:Username"] ?? "opencode";
-
-        var password =
-            configuration["OpenCode:Password"]
-            ?? throw new InvalidOperationException(
-                "OpenCode Password is missing.");
-
-        var credentials = Convert.ToBase64String(
-            Encoding.UTF8.GetBytes($"{username}:{password}"));
-
-        client.DefaultRequestHeaders.Authorization =
-            new AuthenticationHeaderValue("Basic", credentials);
-    });
+builder.Services.AddHttpClient<IOpenCodeService, OpenCodeService>();
 
 var app = builder.Build();
 
@@ -86,6 +55,9 @@ app.UseSwaggerUI(options =>
 });
 
 app.UseHttpsRedirection();
+
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 // API Key authentication
 app.UseMiddleware<ApiKeyMiddleware>();

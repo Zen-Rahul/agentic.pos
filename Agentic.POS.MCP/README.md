@@ -1,56 +1,73 @@
-# MCP Server
+# Agentic.POS.MCP
 
-This README was created using the C# MCP server project template.
-It demonstrates how you can easily create an MCP server using C# and run it as an ASP.NET Core web application.
+MCP (Model Context Protocol) server for the Agentic POS system. Exposes POS data as MCP tools over HTTP for use by OpenCode/agents.
 
-The MCP server is built as a self-contained application and does not require the .NET runtime to be installed on the target machine.
-However, since it is self-contained, it must be built for each target platform separately.
-By default, the template is configured to build for:
-* `win-x64`
-* `win-arm64`
-* `osx-arm64`
-* `linux-x64`
-* `linux-arm64`
-* `linux-musl-x64`
+## What it provides
 
-If you require more platforms to be supported, update the list of runtime identifiers in the project's `<RuntimeIdentifiers />` element.
+MCP tools (see `Tools/PosTools.cs`):
 
-## Developing locally
+- `get_menu` — list active pizzas and customization options
+- `get_order_by_id` — get an order with address, items, pizza details, and customizations
+- `get_orders_by_user_id` — list orders for a customer
+- `get_customer_by_id` — get a customer by ID (including addresses)
+- `get_customers` — list customers, optional `search` by name/email
+- `get_addresses_by_user_id` — list addresses for a customer
+- `create_order` — create an order (validates user/address/items and calculates total from DB prices)
 
-To test this MCP server from source code (locally), you can configure your IDE to connect to the server using localhost.
+## Tech stack
+
+- .NET (`net10.0`)
+- ASP.NET Core MCP server (`ModelContextProtocol.AspNetCore`)
+- EF Core + SQL Server (`PosDb`)
+
+## Configuration
+
+`appsettings.json`:
 
 ```json
 {
-  "servers": {
-    "Agentic.POS.MCP": {
-      "type": "http",
-      "url": "https://localhost:5289"
+  "ConnectionStrings": {
+    "PosDb": "Data Source=.;Initial Catalog=POSDbV2;Trusted_Connection=True;TrustServerCertificate=True;"
+  }
+}
+```
+
+API key auth (middleware: `Middleware/ApiKeyMiddleware.cs`):
+- Header: `X-API-Key`
+- Config key: `McpSecurity:ApiKey` (set via appsettings/user-secrets/env)
+
+## Run locally
+
+```powershell
+dotnet run --project Agentic.POS.MCP/Agentic.POS.MCP.csproj
+```
+
+Launch profiles (`Properties/launchSettings.json`):
+- HTTPS: `https://localhost:5289` (and `http://localhost:6002`)
+- HTTP: `http://localhost:6002`
+
+MCP endpoint: `/mcp` (e.g. `https://localhost:5289/mcp`).
+
+## OpenCode MCP config (client)
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "pos": {
+        "type": "remote",
+        "url": "https://localhost:5289/mcp",
+        "oauth": false,
+        "headers": {
+          "X-API-Key": "{env:POS_MCP_API_KEY}"
+        }
+      }
     }
   }
 }
 ```
 
-Refer to the VS Code or Visual Studio documentation for more information on configuring and using MCP servers:
+## Notes
 
-- [Use MCP servers in VS Code](https://code.visualstudio.com/docs/copilot/chat/mcp-servers)
-- [Use MCP servers in Visual Studio](https://learn.microsoft.com/visualstudio/ide/mcp-servers)
-
-## Testing the MCP Server
-
-Once configured, you can ask Copilot Chat for a random number, for example, `Give me 3 random numbers`. It should prompt you to use the `get_random_number` tool on the `Agentic.POS.MCP` MCP server and show you the results.
-
-## Known issues
-
-1. When using VS Code, connecting to `https://localhost:5289` fails.
-  * This is related to using a self-signed developer certificate, even when the certificate is trusted by the system.
-  * Connecting with `http://localhost:6002` succeeds.
-  * See [Cannot connect to MCP server via SSE using trusted developer certificate (microsoft/vscode#248170)](https://github.com/microsoft/vscode/issues/248170) for more information.
-
-## More information
-
-ASP.NET Core MCP servers use the [ModelContextProtocol.AspNetCore](https://www.nuget.org/packages/ModelContextProtocol.AspNetCore) package from the MCP C# SDK. For more information about MCP:
-
-- [Official Documentation](https://modelcontextprotocol.io/)
-- [Protocol Specification](https://spec.modelcontextprotocol.io/)
-- [GitHub Organization](https://github.com/modelcontextprotocol)
-- [MCP C# SDK](https://csharp.sdk.modelcontextprotocol.io/)
+- If the server is already running, rebuild may fail to copy the locked exe; stop the running process and rebuild.
+- Do not commit secrets (API keys, real connection strings).

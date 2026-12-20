@@ -1,14 +1,15 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "pos": {
-      "type": "remote",
-      "url": "https://localhost:7001/mcp",
-      "oauth": false,
-      "headers": {
-        "X-API-Key": "{env:POS_MCP_API_KEY}"
-      },
-      "enabled": true
+    "servers": {
+      "pos": {
+        "type": "remote",
+        "url": "https://localhost:5289/mcp",
+        "oauth": false,
+        "headers": {
+          "X-API-Key": "{env:POS_MCP_API_KEY}"
+        }
+      }
     }
   },
   "default_agent": "pos-assistant"

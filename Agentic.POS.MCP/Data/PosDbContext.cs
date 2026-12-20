@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using Agentic.POS.MCP.Models;
+﻿using Agentic.POS.MCP.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Agentic.POS.MCP.Data;
@@ -12,76 +10,104 @@ public partial class PosDbContext : DbContext
     {
     }
 
-    public virtual DbSet<CheeseOption> CheeseOptions { get; set; }
+    public virtual DbSet<Address> Addresses { get; set; }
 
-    public virtual DbSet<Item> Items { get; set; }
+    public virtual DbSet<CustomizationOption> CustomizationOptions { get; set; }
 
     public virtual DbSet<Order> Orders { get; set; }
 
+    public virtual DbSet<OrderItem> OrderItems { get; set; }
+
+    public virtual DbSet<OrderItemCustomization> OrderItemCustomizations { get; set; }
+
     public virtual DbSet<Pizza> Pizzas { get; set; }
-
-    public virtual DbSet<Sauce> Sauces { get; set; }
-
-    public virtual DbSet<Topping> Toppings { get; set; }
 
     public virtual DbSet<User> Users { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<CheeseOption>(entity =>
+        modelBuilder.Entity<Address>(entity =>
         {
-            entity.HasIndex(e => e.PizzaId, "IX_CheeseOptions_PizzaId");
+            entity.Property(e => e.AddressLine1).HasMaxLength(255);
+            entity.Property(e => e.City).HasMaxLength(100);
+            entity.Property(e => e.PostalCode).HasMaxLength(20).IsUnicode(false);
 
-            entity.Property(e => e.ExtraCheesePrice).HasColumnType("decimal(18, 2)");
-            entity.Property(e => e.Price).HasColumnType("decimal(18, 2)");
-
-            entity.HasOne(d => d.Pizza).WithMany(p => p.CheeseOptions).HasForeignKey(d => d.PizzaId);
+            entity.HasOne(d => d.User)
+                .WithMany(p => p.Addresses)
+                .HasForeignKey(d => d.UserId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
-        modelBuilder.Entity<Item>(entity =>
+        modelBuilder.Entity<CustomizationOption>(entity =>
         {
-            entity.Property(e => e.Price).HasColumnType("decimal(18, 2)");
+            entity.Property(e => e.Category).HasMaxLength(30);
+            entity.Property(e => e.Name).HasMaxLength(100);
+            entity.Property(e => e.Price).HasColumnType("decimal(10, 2)");
         });
 
         modelBuilder.Entity<Order>(entity =>
         {
-            entity.HasIndex(e => e.UserId, "IX_Orders_UserId");
+            entity.Property(e => e.OrderDate).HasColumnType("datetime2");
+            entity.Property(e => e.OrderStatus).HasMaxLength(30);
+            entity.Property(e => e.TotalAmount).HasColumnType("decimal(10, 2)");
 
-            entity.Property(e => e.Value).HasColumnType("decimal(18, 2)");
+            entity.HasOne(d => d.Address)
+                .WithMany(p => p.Orders)
+                .HasForeignKey(d => d.AddressId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
 
-            entity.HasOne(d => d.User).WithMany(p => p.Orders).HasForeignKey(d => d.UserId);
+            entity.HasOne(d => d.User)
+                .WithMany(p => p.Orders)
+                .HasForeignKey(d => d.UserId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+        });
+
+        modelBuilder.Entity<OrderItem>(entity =>
+        {
+            entity.Property(e => e.UnitBasePrice).HasColumnType("decimal(10, 2)");
+
+            entity.HasOne(d => d.Order)
+                .WithMany(p => p.OrderItems)
+                .HasForeignKey(d => d.OrderId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+
+            entity.HasOne(d => d.Pizza)
+                .WithMany(p => p.OrderItems)
+                .HasForeignKey(d => d.PizzaId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+        });
+
+        modelBuilder.Entity<OrderItemCustomization>(entity =>
+        {
+            entity.HasKey(e => new { e.OrderItemId, e.CustomizationOptionId });
+
+            entity.Property(e => e.UnitPrice).HasColumnType("decimal(10, 2)");
+
+            entity.HasOne(d => d.CustomizationOption)
+                .WithMany(p => p.OrderItemCustomizations)
+                .HasForeignKey(d => d.CustomizationOptionId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+
+            entity.HasOne(d => d.OrderItem)
+                .WithMany(p => p.OrderItemCustomizations)
+                .HasForeignKey(d => d.OrderItemId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
         modelBuilder.Entity<Pizza>(entity =>
         {
-            entity.HasIndex(e => e.OrderId, "IX_Pizzas_OrderId");
-
-            entity.Property(e => e.BasePrice).HasColumnType("decimal(18, 2)");
-
-            entity.HasOne(d => d.Order).WithMany(p => p.Pizzas).HasForeignKey(d => d.OrderId);
-        });
-
-        modelBuilder.Entity<Sauce>(entity =>
-        {
-            entity.HasIndex(e => e.PizzaId, "IX_Sauces_PizzaId");
-
-            entity.Property(e => e.Price).HasColumnType("decimal(18, 2)");
-
-            entity.HasOne(d => d.Pizza).WithMany(p => p.Sauces).HasForeignKey(d => d.PizzaId);
-        });
-
-        modelBuilder.Entity<Topping>(entity =>
-        {
-            entity.HasIndex(e => e.PizzaId, "IX_Toppings_PizzaId");
-
-            entity.Property(e => e.Price).HasColumnType("decimal(18, 2)");
-
-            entity.HasOne(d => d.Pizza).WithMany(p => p.Toppings).HasForeignKey(d => d.PizzaId);
+            entity.Property(e => e.Name).HasMaxLength(100);
+            entity.Property(e => e.Description).HasMaxLength(255);
+            entity.Property(e => e.Size).HasMaxLength(20);
+            entity.Property(e => e.BasePrice).HasColumnType("decimal(10, 2)");
         });
 
         modelBuilder.Entity<User>(entity =>
         {
-            entity.Property(e => e.MobileNumber).HasMaxLength(10);
+            entity.Property(e => e.Name).HasMaxLength(100);
+            entity.Property(e => e.Email).HasMaxLength(255);
+            entity.Property(e => e.MobileNumber).HasMaxLength(15).IsUnicode(false);
+            entity.Property(e => e.CreatedAt).HasColumnType("datetime2");
         });
 
         OnModelCreatingPartial(modelBuilder);

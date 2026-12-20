@@ -1,17 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace Agentic.POS.MCP.Models;
+﻿namespace Agentic.POS.MCP.Models;
 
 public partial class Order
 {
     public int Id { get; set; }
 
-    public decimal Value { get; set; }
-
     public int UserId { get; set; }
 
-    public virtual ICollection<Pizza> Pizzas { get; set; } = new List<Pizza>();
+    public int AddressId { get; set; }
+
+    public string OrderStatus { get; set; } = null!;
+
+    public DateTime OrderDate { get; set; }
+
+    public decimal TotalAmount { get; set; }
+
+    public virtual Address Address { get; set; } = null!;
 
     public virtual User User { get; set; } = null!;
+
+    public virtual ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
 }

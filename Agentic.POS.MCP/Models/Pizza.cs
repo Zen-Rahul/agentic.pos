@@ -1,25 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace Agentic.POS.MCP.Models;
+﻿namespace Agentic.POS.MCP.Models;
 
 public partial class Pizza
 {
     public int Id { get; set; }
 
-    public int Size { get; set; }
+    public string Name { get; set; } = null!;
 
-    public int Crust { get; set; }
+    public string? Description { get; set; }
+
+    public string Size { get; set; } = null!;
 
     public decimal BasePrice { get; set; }
 
-    public int OrderId { get; set; }
+    public bool IsActive { get; set; }
 
-    public virtual ICollection<CheeseOption> CheeseOptions { get; set; } = new List<CheeseOption>();
-
-    public virtual Order Order { get; set; } = null!;
-
-    public virtual ICollection<Sauce> Sauces { get; set; } = new List<Sauce>();
-
-    public virtual ICollection<Topping> Toppings { get; set; } = new List<Topping>();
+    public virtual ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
 }
