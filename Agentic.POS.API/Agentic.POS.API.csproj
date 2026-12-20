@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dfeaa4c6-81e7-47d7-aa27-007742dae2e7</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include=".opencode\opencode.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+	  <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+	  <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include=".opencode\agents\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include=".opencode\agents\pos-assistant.md" />
+    <None Include=".opencode\skills\customer-management\SKILL.md" />
+    <None Include=".opencode\skills\order-management\SKILL.md" />
+    <None Include=".opencode\skills\pizza-customization\SKILL.md" />
+    <None Include=".opencode\skills\pos-business\SKILL.md" />
+    <None Include=".opencode\skills\pos-reporting\SKILL.md" />
+    <None Include=".opencode\skills\pricing-calculation\SKILL.md" />
+  </ItemGroup>
+
+</Project>

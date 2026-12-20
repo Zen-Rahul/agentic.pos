@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Agentic.POS.API/Agentic.POS.API.csproj" />
+  <Project Path="Agentic.POS.MCP/Agentic.POS.MCP.csproj" />
+</Solution>

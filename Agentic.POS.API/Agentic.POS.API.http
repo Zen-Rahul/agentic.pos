@@ -1,0 +1,6 @@
+@Agentic.POS.API_HostAddress = http://localhost:5162
+
+GET {{Agentic.POS.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
